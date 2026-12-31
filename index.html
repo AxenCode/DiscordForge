@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DiscordForge AI</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><b class="logo"><img src="/icon.svg" alt="" width="34" height="34">DiscordForge <span>AI</span></b><button id="logout" hidden>خروج</button></header>
+<main>
+  <div id="welcome">
+    <section class="hero">
+      <span class="pill">✦ مدعوم بالذكاء الاصطناعي</span>
+      <h1>سيرفر Discord احترافي<br><em>من جملة واحدة</em></h1>
+      <p class="lead">صف فكرتك، راجع التصميم، وبضغطة تأكيد تتنشأ الرتب والقنوات في سيرفرك.</p>
+      <a class="go" href="/login">تسجيل الدخول عبر Discord</a>
+    </section>
+    <section class="mock box" aria-label="مثال على سيرفر">
+      <div class="dots"><i></i><i></i><i></i><small>مثال</small></div>
+      <div class="win">
+        <div class="rail"><b>G</b><b>+</b></div>
+        <div class="list"><strong>Gaming Community</strong><span class="group">📌 المعلومات</span><span># welcome</span><span># rules</span><span class="group">🎮 الألعاب</span><span class="on"># looking-for-group</span><span>🔊 Squad 1</span></div>
+      </div>
+    </section>
+    <h2 class="title">كيف يعمل</h2>
+    <ol class="how">
+      <li class="box"><b>1</b><div><strong>سجّل الدخول</strong><p>بحساب Discord، وتظهر السيرفرات التي تديرها.</p></div></li>
+      <li class="box"><b>2</b><div><strong>صف ما تريد</strong><p>يقترح الذكاء الاصطناعي الرتب والقنوات والرسائل.</p></div></li>
+      <li class="box"><b>3</b><div><strong>راجع ثم أكّد</strong><p>لا يتغير شيء في سيرفرك قبل موافقتك.</p></div></li>
+    </ol>
+    <div class="features">
+      <div class="box"><span>🛡️</span><strong>بدون Administrator</strong><p>لا تُمنح هذه الصلاحية لأي رتبة.</p></div>
+      <div class="box"><span>➕</span><strong>إضافة فقط</strong><p>لا يحذف قنواتك أو رتبك.</p></div>
+      <div class="box"><span>👁️</span><strong>معاينة كاملة</strong><p>ترى كل عنصر قبل التنفيذ.</p></div>
+      <div class="box"><span>📋</span><strong>تقرير تنفيذ</strong><p>كل خطوة بنجاحها أو خطئها.</p></div>
+    </div>
+  </div>
+
+  <div id="panel" hidden>
+    <ol id="steps" class="steps"><li>الوصف</li><li>المعاينة</li><li>التنفيذ</li></ol>
+    <section class="box">
+      <h2 id="hello"></h2>
+      <label for="guild">السيرفر</label>
+      <select id="guild"></select>
+      <a id="invite" target="_blank" rel="noreferrer">إضافة البوت لهذا السيرفر</a>
+      <label for="prompt">ماذا تريد؟</label>
+      <textarea id="prompt" rows="4" maxlength="1500" placeholder="جهّز السيرفر للألعاب مع رتب وقوانين"></textarea>
+      <div class="chips"><button type="button">سيرفر ألعاب مع رتب وغرف صوتية</button><button type="button">مجتمع دراسي للطلاب</button><button type="button">دعم عملاء لمتجر</button></div>
+      <button id="design" class="go">صمّم بالذكاء الاصطناعي</button>
+    </section>
+    <section id="preview" class="box" hidden>
+      <h2>المعاينة</h2>
+      <p id="summary" dir="auto"></p>
+      <div id="tree"></div>
+      <button id="apply" class="go">تأكيد والتنفيذ على Discord</button>
+    </section>
+    <section id="report" class="box" hidden><h2 id="state"></h2><div id="log"></div></section>
+  </div>
+  <p id="msg" class="box" role="status" hidden></p>
+  <footer>DiscordForge AI · غير تابع لشركة Discord</footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

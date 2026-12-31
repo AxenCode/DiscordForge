@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاينة DiscordForge AI</title>
+<style>* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 0, #2b1c57, #0c0c12 45%) fixed #0c0c12; color: #eeeef6; font: 16px/1.7 system-ui, "Segoe UI", Tahoma, sans-serif; }
+header, main { max-width: 640px; margin: auto; padding: 14px 16px; }
+header { display: flex; justify-content: space-between; align-items: center; }
+.logo { direction: ltr; font-size: 20px; } .logo span { color: #a78bfa; }
+.box { background: #15151f; border: 1px solid #272736; border-radius: 16px; padding: 18px; margin: 0 0 14px; overflow-wrap: anywhere; }
+.center { text-align: center; }
+h1 { font-size: 28px; margin: 10px 0; } h2 { font-size: 18px; margin: 0 0 10px; }
+label { display: block; margin-top: 12px; color: #9b9bb0; font-size: 14px; }
+select, textarea { width: 100%; background: #09090e; color: inherit; border: 1px solid #272736; border-radius: 10px; padding: 10px; font: inherit; }
+a { color: #93c5fd; }
+button { font: inherit; color: inherit; background: #15151f; border: 1px solid #272736; border-radius: 10px; padding: 8px 16px; cursor: pointer; }
+.go { display: inline-block; margin-top: 14px; background: linear-gradient(100deg, #7c3aed, #2563eb); color: #fff; border: 0; border-radius: 12px; padding: 12px 22px; font-weight: 700; text-decoration: none; }
+button:disabled { opacity: .5; }
+.cat { margin-top: 12px; font-weight: 700; color: #a78bfa; }
+.ch { padding-inline-start: 12px; }
+.note { margin-inline-start: 28px; color: #9b9bb0; font-size: 13px; white-space: pre-wrap; }
+.ok { color: #34d399; } .bad { color: #f87171; }
+
+/* glass */
+body { background: radial-gradient(circle at 90% 5%, #7c3aed99, transparent 40%), radial-gradient(circle at 0% 55%, #2563eb88, transparent 40%), radial-gradient(circle at 80% 100%, #c026d355, transparent 40%), #090818; background-attachment: fixed; }
+header, .box { background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.035)); border: 1px solid rgba(255,255,255,.14); border-radius: 22px; -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); box-shadow: 0 12px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.14); }
+header { margin-top: 12px; margin-bottom: 4px; max-width: 608px; width: calc(100% - 32px); }
+select, textarea { background: rgba(5,5,18,.45); border-color: rgba(255,255,255,.14); border-radius: 14px; }
+select option { background: #15132b; }
+button { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); border-radius: 14px; }
+.go { background: linear-gradient(110deg, #8b5cf6, #3b82f6); box-shadow: 0 8px 26px rgba(99,102,241,.5), inset 0 1px 0 rgba(255,255,255,.35); }
+
+/* landing and app polish */
+header { position: sticky; top: 8px; z-index: 5; }
+html { scroll-behavior: smooth; }
+.hero { text-align: center; padding: 34px 4px 22px; }
+.pill { display: inline-block; font-size: 13px; padding: 4px 14px; border-radius: 99px; border: 1px solid #ffffff30; background: #ffffff12; }
+.hero h1 { font-size: clamp(30px, 8.5vw, 48px); line-height: 1.35; margin: 16px 0 10px; }
+.hero em { font-style: normal; background: linear-gradient(100deg, #c4b5fd, #60a5fa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { color: #c3c3da; max-width: 440px; margin: 0 auto 6px; }
+.mock { padding: 12px; }
+.dots { display: flex; gap: 6px; align-items: center; direction: ltr; margin-bottom: 10px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: #ffffff33; } .dots small { margin-inline-start: auto; color: #bdbdd4; }
+.win { display: flex; direction: ltr; border-radius: 14px; overflow: hidden; background: #0b0a1a99; min-height: 220px; }
+.rail { display: flex; flex-direction: column; gap: 10px; padding: 10px; background: #00000055; }
+.rail b { width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, #8b5cf6, #3b82f6); }
+.rail b + b { background: #ffffff14; }
+.list { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 12px; font-size: 14px; color: #bdbdd4; }
+.list strong { color: #fff; margin-bottom: 4px; } .list .group { font-size: 12px; margin-top: 8px; }
+.list .on { background: #ffffff18; color: #fff; border-radius: 8px; padding-inline: 8px; }
+.title { text-align: center; margin: 30px 0 14px; font-size: 22px; }
+.how { list-style: none; padding: 0; margin: 0; }
+.how li { display: flex; gap: 14px; align-items: flex-start; }
+.how b { flex: none; width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, #8b5cf6, #3b82f6); }
+.how p, .features p { margin: 2px 0 0; color: #bdbdd4; font-size: 14px; }
+.features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.features .box { margin: 0; } .features span { display: block; font-size: 24px; }
+.steps { display: flex; gap: 8px; list-style: none; padding: 0; margin: 10px 0 14px; }
+.steps li { flex: 1; text-align: center; font-size: 13px; color: #9b9bb0; border-top: 3px solid #ffffff22; padding-top: 6px; }
+.steps li.on { color: #fff; border-color: #8b5cf6; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .chips button { font-size: 13px; padding: 4px 12px; border-radius: 99px; }
+#panel .go, .hero .go { min-width: 240px; text-align: center; } #panel .go { width: 100%; }
+#tree .cat, #tree .ch { background: #0b0a1a66; padding-inline: 12px; } #tree .cat { border-radius: 10px 10px 0 0; padding-top: 6px; }
+footer { text-align: center; color: #8d8da6; font-size: 13px; padding: 26px 0 8px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+
+:root{color-scheme:dark}body{direction:rtl}
+</style>
+<p class="box" style="max-width:608px;width:calc(100% - 32px);margin:8px auto;font-size:13px">معاينة للموقع ببيانات تجريبية. الأزرار لا تتصل بـ Discord ولا بالذكاء الاصطناعي.</p>
+
+<header><b class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjOGI1Y2Y2Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM0ZjQ2ZTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyNTYzZWIiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImdsIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuMzUiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExNSIgZmlsbD0idXJsKCNiZykiLz4KPHJlY3QgeD0iMTQiIHk9IjE0IiB3aWR0aD0iNDg0IiBoZWlnaHQ9IjQ4NCIgcng9IjEwNCIgZmlsbD0idXJsKCNnbCkiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4zIiBzdHJva2Utd2lkdGg9IjQiLz4KPGcgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjM4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0yMDQgMTg4IDE3NCA0MDRNMzEyIDE4OCAyODIgNDA0TTEyOCAyNTRIMzU2TTExMiAzNDBIMzQwIi8+PC9nPgo8cGF0aCBkPSJNMzg4IDYwQzM5NiAxMTIgNDEyIDEyOCA0NjQgMTM2QzQxMiAxNDQgMzk2IDE2MCAzODggMjEyQzM4MCAxNjAgMzY0IDE0NCAzMTIgMTM2QzM2NCAxMjggMzgwIDExMiAzODggNjBaIiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPgo=" alt="" width="34" height="34">DiscordForge <span>AI</span></b><button id="logout" hidden>خروج</button></header>
+<main>
+  <div id="welcome">
+    <section class="hero">
+      <span class="pill">✦ مدعوم بالذكاء الاصطناعي</span>
+      <h1>سيرفر Discord احترافي<br><em>من جملة واحدة</em></h1>
+      <p class="lead">صف فكرتك، راجع التصميم، وبضغطة تأكيد تتنشأ الرتب والقنوات في سيرفرك.</p>
+      <a class="go" href="/login">تسجيل الدخول عبر Discord</a>
+    </section>
+    <section class="mock box" aria-label="مثال على سيرفر">
+      <div class="dots"><i></i><i></i><i></i><small>مثال</small></div>
+      <div class="win">
+        <div class="rail"><b>G</b><b>+</b></div>
+        <div class="list"><strong>Gaming Community</strong><span class="group">📌 المعلومات</span><span># welcome</span><span># rules</span><span class="group">🎮 الألعاب</span><span class="on"># looking-for-group</span><span>🔊 Squad 1</span></div>
+      </div>
+    </section>
+    <h2 class="title">كيف يعمل</h2>
+    <ol class="how">
+      <li class="box"><b>1</b><div><strong>سجّل الدخول</strong><p>بحساب Discord، وتظهر السيرفرات التي تديرها.</p></div></li>
+      <li class="box"><b>2</b><div><strong>صف ما تريد</strong><p>يقترح الذكاء الاصطناعي الرتب والقنوات والرسائل.</p></div></li>
+      <li class="box"><b>3</b><div><strong>راجع ثم أكّد</strong><p>لا يتغير شيء في سيرفرك قبل موافقتك.</p></div></li>
+    </ol>
+    <div class="features">
+      <div class="box"><span>🛡️</span><strong>بدون Administrator</strong><p>لا تُمنح هذه الصلاحية لأي رتبة.</p></div>
+      <div class="box"><span>➕</span><strong>إضافة فقط</strong><p>لا يحذف قنواتك أو رتبك.</p></div>
+      <div class="box"><span>👁️</span><strong>معاينة كاملة</strong><p>ترى كل عنصر قبل التنفيذ.</p></div>
+      <div class="box"><span>📋</span><strong>تقرير تنفيذ</strong><p>كل خطوة بنجاحها أو خطئها.</p></div>
+    </div>
+  </div>
+
+  <div id="panel" hidden>
+    <ol id="steps" class="steps"><li>الوصف</li><li>المعاينة</li><li>التنفيذ</li></ol>
+    <section class="box">
+      <h2 id="hello"></h2>
+      <label for="guild">السيرفر</label>
+      <select id="guild"></select>
+      <a id="invite" target="_blank" rel="noreferrer">إضافة البوت لهذا السيرفر</a>
+      <label for="prompt">ماذا تريد؟</label>
+      <textarea id="prompt" rows="4" maxlength="1500" placeholder="جهّز السيرفر للألعاب مع رتب وقوانين"></textarea>
+      <div class="chips"><button type="button">سيرفر ألعاب مع رتب وغرف صوتية</button><button type="button">مجتمع دراسي للطلاب</button><button type="button">دعم عملاء لمتجر</button></div>
+      <button id="design" class="go">صمّم بالذكاء الاصطناعي</button>
+    </section>
+    <section id="preview" class="box" hidden>
+      <h2>المعاينة</h2>
+      <p id="summary" dir="auto"></p>
+      <div id="tree"></div>
+      <button id="apply" class="go">تأكيد والتنفيذ على Discord</button>
+    </section>
+    <section id="report" class="box" hidden><h2 id="state"></h2><div id="log"></div></section>
+  </div>
+  <p id="msg" class="box" role="status" hidden></p>
+  <footer>DiscordForge AI · غير تابع لشركة Discord</footer>
+</main>
+
+<script>
+let demoIn=false,demoJob=0;
+const demoPlan={id:"p",guildId:"1",summary:"تجهيز سيرفر ألعاب برتب وقنوات وقوانين (مثال ثابت)",
+roles:[{name:"Admin",permissions:["KICK_MEMBERS","BAN_MEMBERS"]},{name:"Moderator",permissions:["MANAGE_MESSAGES"]},{name:"Gamer",permissions:[]}],
+categories:[{name:"📌 Info",channels:[{name:"welcome",readOnly:true,message:"أهلاً بكم!"},{name:"rules",readOnly:true,message:"1. احترم الجميع\n2. ممنوع السبام"}]},
+{name:"🎮 Games",channels:[{name:"looking-for-group"},{name:"clips"},{name:"Squad 1",voice:true},{name:"Squad 2",voice:true}]},
+{name:"🛡️ Staff",staffOnly:true,channels:[{name:"mod-logs"}]}]};
+const demoSteps=["role Admin","role Moderator","role Gamer",...demoPlan.categories.flatMap(c=>["category "+c.name,...c.channels.map(h=>"channel "+h.name)])];
+async function fetch(url){
+ let data={},status=200;
+ if(url==="/api/me"){if(!demoIn){status=401;data={error:"Sign in first"}}else data={name:"زائر تجريبي",guilds:[{id:"1",name:"سيرفر تجريبي"}],invite:"https://discord.com/oauth2/authorize?client_id=0"}}
+ else if(url==="/api/design"){await new Promise(r=>setTimeout(r,900));data=demoPlan}
+ else if(url==="/api/apply")demoJob=1;
+ else if(url==="/api/job"){if(demoJob){demoJob+=3;data={done:demoJob>demoSteps.length,log:demoSteps.slice(0,demoJob).map(label=>({ok:true,label}))}}else data={done:true,log:[]}}
+ return{ok:status===200,status,json:async()=>data}}
+const $ = (s) => document.querySelector(s);
+let plan = null, invite = "";
+
+async function api(url, body) {
+  const res = await fetch(url, body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(data.error || "Request failed"), { status: res.status });
+  return data;
+}
+const show = (m) => { $("#msg").textContent = m || ""; $("#msg").hidden = !m; };
+const line = (parent, text, cls = "") => {
+  const el = document.createElement("div");
+  el.textContent = text; el.dir = "auto"; el.className = cls;
+  parent.append(el);
+};
+const setInvite = () => ($("#invite").href = `${invite}&guild_id=${$("#guild").value}&disable_guild_select=true`);
+const step = (n) => document.querySelectorAll("#steps li").forEach((li, i) => li.classList.toggle("on", i <= n));
+const discard = () => { plan = null; $("#preview").hidden = true; step(0); };
+for (const chip of document.querySelectorAll(".chips button")) chip.onclick = () => { $("#prompt").value = chip.textContent; $("#prompt").focus(); };
+
+async function start() {
+  try {
+    const me = await api("/api/me");
+    invite = me.invite;
+    $("#welcome").hidden = true;
+    $("#panel").hidden = $("#logout").hidden = false;
+    $("#hello").textContent = `أهلاً ${me.name}`;
+    $("#guild").replaceChildren(...me.guilds.map((g) => new Option(g.name, g.id)));
+    if (!me.guilds.length) show("ما عندكش سيرفر أنت مديره. أنشئ سيرفر من تطبيق Discord ثم حدّث الصفحة.");
+    setInvite();
+    step(0);
+    if (!(await api("/api/job")).done) poll();
+  } catch (e) {
+    if (e.status !== 401) show(e.message);
+  }
+}
+
+$("#guild").onchange = () => { setInvite(); discard(); };
+$("#logout").onclick = async () => { await api("/api/logout", {}); demoIn = false; demoJob = 0; discard(); $("#panel").hidden = $("#logout").hidden = $("#report").hidden = true; $("#welcome").hidden = false; };
+
+$("#design").onclick = async () => {
+  const btn = $("#design");
+  btn.disabled = true; show("الذكاء الاصطناعي يصمّم…"); discard();
+  try {
+    const result = await api("/api/design", { guildId: $("#guild").value, prompt: $("#prompt").value });
+    if (result.guildId !== $("#guild").value) return show("");
+    plan = result;
+    const tree = $("#tree");
+    tree.replaceChildren();
+    $("#summary").textContent = plan.summary;
+    for (const r of plan.roles) line(tree, `● ${r.name}${r.permissions.length ? " — " + r.permissions.join(", ") : ""}`);
+    for (const c of plan.categories) {
+      line(tree, `${c.name}${c.staffOnly ? " 🔒" : ""}`, "cat");
+      for (const h of c.channels) {
+        line(tree, `${h.voice ? "🔊" : "#"} ${h.name}${h.readOnly ? " (للقراءة)" : ""}`, "ch");
+        if (h.message) line(tree, h.message, "note");
+      }
+    }
+    $("#preview").hidden = false;
+    step(1);
+    $("#preview").scrollIntoView({ behavior: "smooth" });
+    show("");
+  } catch (e) { show(e.message); }
+  finally { btn.disabled = false; }
+};
+
+$("#apply").onclick = async () => {
+  if (!plan) return;
+  $("#apply").disabled = true;
+  try { await api("/api/apply", { planId: plan.id }); discard(); show(""); poll(); }
+  catch (e) { show(e.message); }
+  $("#apply").disabled = false;
+};
+
+async function poll() {
+  $("#report").hidden = false;
+  step(2);
+  try {
+    const job = await api("/api/job");
+    $("#log").replaceChildren();
+    for (const l of job.log) line($("#log"), `${l.ok ? "✓" : "✗"} ${l.label}`, l.ok ? "ok" : "bad");
+    $("#state").textContent = !job.done ? "جارٍ التنفيذ…" : job.log.some((l) => !l.ok) ? "انتهى مع أخطاء" : "تم ✅";
+    if (!job.done) setTimeout(poll, 1000);
+  } catch (e) { show(e.message); }
+}
+
+start();
+
+document.querySelector('a[href="/login"]').onclick=e=>{e.preventDefault();demoIn=true;start()};
+document.querySelector("#invite").onclick=e=>{e.preventDefault();show("معاينة: هنا تضيف البوت لسيرفرك")};
+</script>
