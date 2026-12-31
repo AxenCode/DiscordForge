@@ -1,0 +1,15 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "functions": { "api/index.mjs": { "maxDuration": 60 } },
+  "rewrites": [
+    { "source": "/login", "destination": "/api/index?route=login" },
+    { "source": "/callback", "destination": "/api/index?route=callback" },
+    { "source": "/health", "destination": "/api/index?route=health" },
+    { "source": "/api/me", "destination": "/api/index?route=me" },
+    { "source": "/api/design", "destination": "/api/index?route=design" },
+    { "source": "/api/apply", "destination": "/api/index?route=apply" },
+    { "source": "/api/logout", "destination": "/api/index?route=logout" }
+  ]
+}
