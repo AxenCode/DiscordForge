@@ -1,0 +1,8 @@
+{
+  "functions": { "api/index.mjs": { "maxDuration": 60 } },
+  "rewrites": [
+    { "source": "/login", "destination": "/api/index?route=login" },
+    { "source": "/callback", "destination": "/api/index?route=callback" },
+    { "source": "/api/:route(me|design|apply|logout)", "destination": "/api/index?route=:route" }
+  ]
+}
